@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 #include <string>
 #include <cstring>
+#include <cmath>
 
 class Pet
 {
@@ -12,7 +13,7 @@ protected:
     Pet(std::string name, int age, float weight, std::string color) : name_{ name }, age_{ age }, weight_{ weight }, color_{ color } {}
     friend std::ostream& operator<<(std::ostream& os, const Pet& pet)
     {
-        os << "Student info:\n"
+        os << "Pet info:\n"
             << "Name: " << pet.name_ << std::endl
             << "Age: " << pet.age_ << std::endl
             << "Weight: " << pet.weight_ << std::endl
@@ -65,18 +66,17 @@ public:
 
 class Line
 {
+protected:
     char line_[1000]{};
     size_t lSize;
 public:
-    Line() 
+    Line() : lSize{1000}
     {
-        lSize = 1000;
         strcpy_s(line_, lSize, " ");
     }
 
-    Line(const char line[])
+    Line(const char line[]) : lSize{ 1000 }
     {
-        lSize = 1000;
         strcpy_s(line_, lSize, line);
     }
 
@@ -86,6 +86,7 @@ public:
     }
     Line& operator=(const Line& rhs)
     {
+        if (this == &rhs) return *this;
         strcpy_s(line_, lSize, rhs.line_);
         return *this;
     }
@@ -118,11 +119,11 @@ public:
     }
     bool operator==(Line& rhs)
     {
-        return strcmp(this->line_, rhs.line_);
+        return strcmp(line_, rhs.line_);
     }
     bool operator!=(Line& rhs)
     {
-        return !strcmp(this->line_, rhs.line_);
+        return !(*this == rhs);
     }
 
 
@@ -134,13 +135,10 @@ public:
 
 class BitLine : public Line
 {
-    char line_[1000]{};
-    size_t lSize;
 public:
-    BitLine() 
+    BitLine() : Line() 
     {
         lSize = 1000;
-        strcpy_s(line_, lSize, " ");
     }
     BitLine(const char line[])
     {
@@ -158,8 +156,6 @@ public:
         {
             strcpy_s(line_, lSize, line);
         }
-        
-
     }
     BitLine(const BitLine& rhs)
     {
@@ -168,6 +164,7 @@ public:
 
     BitLine& operator=(const BitLine& rhs)
     {
+        if (this == &rhs) return *this;
         strcpy_s(line_, lSize, rhs.line_);
         return *this;
     }
@@ -191,11 +188,11 @@ public:
     }
     bool operator==(BitLine& rhs)
     {
-        return !strcmp(this->line_, rhs.line_);
+        return strcmp(line_, rhs.line_);
     }
     bool operator!=(BitLine& rhs)
     {
-        return strcmp(this->line_, rhs.line_);
+        return !(*this == rhs);
     }
 
 
@@ -217,6 +214,7 @@ int main()
 
 
     Line line("Line");
+    Line line2("Line2");
     std::cout << line;
     std::cout << "Size: " << line.size() << std::endl;
 
@@ -227,5 +225,9 @@ int main()
     bit += bit3;
     std::cout << bit;
 
-    std::cout << (bit != bit2);
+    std::cout << (bit != bit2) << "\n";
+
+    std::cout << (line != line2);
+
+    
 }
